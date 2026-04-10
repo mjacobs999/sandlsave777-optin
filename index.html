@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMS Opt-In</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+    .scroll-box {
+      max-height: 200px;
+      overflow-y: scroll;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 15px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+  <h2>SMS Notifications Opt-In</h2>
+
+  <div class="scroll-box">
+    By opting in, you agree to receive SMS messages regarding your account.
+    Message frequency varies. Message & data rates may apply.
+    Reply STOP to unsubscribe. Reply HELP for help.
+    <!-- Add more text here to force scrolling -->
+  </div>
+
+  <label>
+    <input type="checkbox" id="consent">
+    I agree to receive SMS messages
+  </label>
+
+  <button onclick="submitForm()">Submit</button>
+</div>
+
+<script>
+function submitForm() {
+  const consent = document.getElementById('consent').checked;
+  if (!consent) {
+    alert("You must agree before continuing.");
+    return;
+  }
+  alert("Opt-in recorded!");
+  // send to backend here
+}
+</script>
+
+</body>
+</html>
